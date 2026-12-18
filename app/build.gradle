@@ -1,0 +1,42 @@
+plugins {
+    id 'application'
+    id 'java'
+}
+
+group = 'com.zimberkik.icongenerator'
+version = '1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+application {
+    mainClass = 'com.zimberkik.icongenerator.Main'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+// НАША НОВАЯ ЗАДАЧА ДЛЯ СБОРКИ EXE
+task buildExe(type: Exec) {
+    dependsOn 'build'
+    workingDir projectDir
+    // Удаляем старую папку dist перед сборкой
+    doFirst {
+        delete 'dist'
+    }
+    commandLine 'jpackage', 
+        '--type', 'app-image', 
+        '--name', 'IconGenerator', 
+        '--input', 'build/libs', 
+        '--main-jar', "IconGenerator-${version}.jar", 
+        '--main-class', 'com.zimberkik.icongenerator.Main', 
+        '--dest', 'dist'
+}
