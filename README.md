@@ -4,6 +4,10 @@ Makes PNG icons for mods and apps - the small tool behind the Prism icons in my 
 
 **Платформа:** Java · Java
 
+## 📸 Screenshot
+
+![IconGenerator](screenshots/icongenerator.png)
+
 ## Что делает
 
 - Генерирует PNG-иконки для модов и приложений
